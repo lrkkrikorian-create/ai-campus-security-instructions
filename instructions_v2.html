@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Campus Security Platform — User Guide v2.0 (Revised)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0D1B2A;
+    --navy2:   #1B2A3B;
+    --navy3:   #243448;
+    --teal:    #00B4D8;
+    --teal2:   #0096B7;
+    --teal3:   #007A96;
+    --green:   #3DD68C;
+    --orange:  #F4845F;
+    --white:   #FFFFFF;
+    --offwht:  #E8F4F8;
+    --muted:   #7FA0B5;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--offwht);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104'%3E%3Cpolygon points='30,2 90,2 120,52 90,102 30,102 0,52' fill='none' stroke='%2300B4D8' stroke-width='0.6' opacity='0.08'/%3E%3Cpolygon points='30,2 90,2 120,52 90,102 30,102 0,52' fill='none' stroke='%2300B4D8' stroke-width='0.6' opacity='0.08' transform='translate(60,52)'/%3E%3C/svg%3E");
+    background-size: 120px 104px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .layout { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+  .sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: rgba(13,27,42,0.97);
+    border-right: 1px solid rgba(0,180,216,0.15);
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 2rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .sidebar-brand {
+    padding: 1.5rem 1.25rem 1.2rem;
+    border-bottom: 1px solid rgba(0,180,216,0.12);
+  }
+
+  .sidebar-brand .version-badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--navy);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-brand h2 {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .sidebar-brand p { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+
+  .nav-section-label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 1.2rem 1.25rem 0.4rem;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1.25rem;
+    color: var(--offwht);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    transition: all 0.18s;
+    border-left: 2px solid transparent;
+    opacity: 0.75;
+  }
+
+  .nav-link:hover { background: rgba(0,180,216,0.07); border-left-color: var(--teal); color: var(--teal); opacity: 1; }
+  .nav-link.active { background: rgba(0,180,216,0.1); border-left-color: var(--teal); color: var(--teal); opacity: 1; font-weight: 500; }
+  .nav-link .icon { font-size: 0.85rem; width: 16px; text-align: center; }
+
+  .nav-sub { padding-left: 2.6rem; }
+  .nav-sub .nav-link { font-size: 0.82rem; padding: 0.38rem 1.25rem 0.38rem 0; }
+
+  /* ── START HERE banner in nav ── */
+  .start-here-nav {
+    margin: 0.75rem 1rem;
+    background: rgba(61,214,140,0.12);
+    border: 1px solid rgba(61,214,140,0.3);
+    border-radius: 7px;
+    padding: 0.65rem 0.9rem;
+    text-decoration: none;
+    display: block;
+  }
+  .start-here-nav span:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .start-here-nav span:last-child { font-size: 0.85rem; color: var(--offwht); font-weight: 500; }
+
+  .main {
+    flex: 1;
+    max-width: 880px;
+    padding: 0 3rem 6rem;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid rgba(0,180,216,0.15);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 {
+    font-family: var(--font-mono);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 span { color: var(--teal); }
+  .hero p { font-size: 1.05rem; color: var(--muted); max-width: 600px; line-height: 1.75; }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item { font-size: 0.82rem; color: var(--muted); }
+  .hero-meta-item strong { color: var(--offwht); font-weight: 500; display: block; font-size: 0.9rem; }
+
+  /* ── revised version banner ── */
+  .version-banner {
+    background: rgba(61,214,140,0.08);
+    border: 1px solid rgba(61,214,140,0.3);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+  .version-banner .icon { font-size: 1.1rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .version-banner p { font-size: 0.88rem; color: var(--offwht); line-height: 1.55; }
+  .version-banner strong { color: var(--green); }
+
+  /* ── what changed box ── */
+  .changes-box {
+    background: var(--navy2);
+    border: 1px solid rgba(61,214,140,0.2);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .changes-box h3 {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1rem;
+  }
+
+  .change-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(0,180,216,0.08);
+    font-size: 0.9rem;
+  }
+  .change-item:last-child { border-bottom: none; }
+
+  .change-badge {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    height: fit-content;
+    margin-top: 0.1rem;
+  }
+  .badge-added   { background: rgba(61,214,140,0.15); color: var(--green); border: 1px solid rgba(61,214,140,0.3); }
+  .badge-revised { background: rgba(0,180,216,0.15); color: var(--teal); border: 1px solid rgba(0,180,216,0.3); }
+  .badge-clarified { background: rgba(244,132,95,0.15); color: var(--orange); border: 1px solid rgba(244,132,95,0.3); }
+
+  .change-item p { color: var(--offwht); opacity: 0.88; line-height: 1.55; }
+  .change-item strong { color: var(--white); }
+
+  /* ── START HERE hero block ── */
+  .start-here-block {
+    background: rgba(61,214,140,0.07);
+    border: 2px solid rgba(61,214,140,0.35);
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .start-here-block .sh-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+
+  .start-here-block h3 {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .workflow-steps {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .wf-step {
+    background: var(--navy3);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 6px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+    color: var(--offwht);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .wf-step .num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .wf-arrow { color: var(--teal); font-size: 0.9rem; opacity: 0.5; }
+
+  /* ── all existing styles carried forward ── */
+  .section { margin-bottom: 4rem; scroll-margin-top: 2rem; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .section h2 {
+    font-family: var(--font-mono);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(0,180,216,0.18);
+  }
+
+  .section h3 {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--teal);
+    margin: 2rem 0 0.75rem;
+    font-weight: 700;
+  }
+
+  .section p { color: var(--offwht); margin-bottom: 1rem; font-size: 0.97rem; opacity: 0.9; }
+
+  .callout {
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 1.25rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .callout .icon { flex-shrink: 0; font-size: 1rem; margin-top: 0.1rem; }
+  .callout-info    { background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.25); }
+  .callout-warn    { background: rgba(244,132,95,0.08); border: 1px solid rgba(244,132,95,0.25); }
+  .callout-success { background: rgba(61,214,140,0.08); border: 1px solid rgba(61,214,140,0.25); }
+  .callout-info .icon    { color: var(--teal); }
+  .callout-warn .icon    { color: var(--orange); }
+  .callout-success .icon { color: var(--green); }
+
+  .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
+
+  .req-card {
+    background: var(--navy2);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .req-card .req-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    margin-bottom: 0.4rem;
+  }
+
+  .req-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+  .req-card p { font-size: 0.83rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+
+  .step { display: flex; gap: 0; position: relative; }
+
+  .step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 52px; }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--teal3);
+    border: 2px solid var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .step-line { width: 2px; flex: 1; background: rgba(0,180,216,0.2); min-height: 24px; }
+  .step:last-child .step-line { display: none; }
+
+  .step-body { flex: 1; padding: 0 0 2rem 1.25rem; padding-top: 0.4rem; }
+
+  .step-body h4 {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-body p { font-size: 0.93rem; color: var(--offwht); opacity: 0.88; margin-bottom: 0.6rem; }
+
+  /* ── revised step highlight ── */
+  .revised-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(61,214,140,0.1);
+    border: 1px solid rgba(61,214,140,0.25);
+    border-radius: 5px;
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: block;
+    width: fit-content;
+  }
+
+  .screenshot {
+    background: var(--navy3);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 0.75rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .screenshot::before { content: '▣'; color: var(--teal); font-size: 1rem; }
+
+  .step-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+
+  .tag { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .tag-teal   { background: rgba(0,180,216,0.15); color: var(--teal); border: 1px solid rgba(0,180,216,0.3); }
+  .tag-orange { background: rgba(244,132,95,0.15); color: var(--orange); border: 1px solid rgba(244,132,95,0.3); }
+  .tag-green  { background: rgba(61,214,140,0.15); color: var(--green); border: 1px solid rgba(61,214,140,0.3); }
+
+  ul.styled, ol.styled {
+    padding-left: 1.4rem;
+    margin: 0.75rem 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  ul.styled li, ol.styled li { font-size: 0.93rem; color: var(--offwht); opacity: 0.88; line-height: 1.65; }
+  ul.styled li::marker { color: var(--teal); }
+
+  .faq-item { border: 1px solid rgba(0,180,216,0.15); border-radius: 8px; margin-bottom: 0.75rem; overflow: hidden; }
+
+  .faq-q {
+    width: 100%;
+    background: var(--navy2);
+    border: none;
+    padding: 1rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    color: var(--offwht);
+    font-family: var(--font-body);
+    font-size: 0.93rem;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+
+  .faq-q:hover { background: rgba(0,180,216,0.08); }
+  .faq-q .chevron { color: var(--teal); font-size: 0.75rem; transition: transform 0.2s; flex-shrink: 0; margin-left: 1rem; }
+  .faq-q.open .chevron { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0.9rem 1.2rem 1rem; background: rgba(27,42,59,0.5); font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+  .faq-a.open { display: block; }
+
+  .ai-appendix { background: var(--navy2); border: 1px solid rgba(0,180,216,0.2); border-radius: 12px; padding: 1.75rem; }
+  .ai-appendix h3 { margin-top: 0; color: var(--teal); font-family: var(--font-mono); font-size: 0.85rem; }
+
+  .quick-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .quick-nav a { background: var(--navy2); border: 1px solid rgba(0,180,216,0.2); border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.82rem; color: var(--teal); text-decoration: none; font-weight: 500; transition: all 0.15s; font-family: var(--font-mono); }
+  .quick-nav a:hover { background: rgba(0,180,216,0.1); border-color: var(--teal); }
+
+  .decision-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  .decision-table th { background: var(--navy3); color: var(--teal); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.7rem 1rem; text-align: left; border-bottom: 2px solid rgba(0,180,216,0.25); }
+  .decision-table td { padding: 0.7rem 1rem; border-bottom: 1px solid rgba(0,180,216,0.1); color: var(--offwht); vertical-align: top; }
+  .decision-table tr:last-child td { border-bottom: none; }
+  .decision-table tr:hover td { background: rgba(0,180,216,0.04); }
+
+  /* ── dashboard diagram (new in v2) ── */
+  .dashboard-diagram {
+    background: var(--navy3);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .dashboard-panel {
+    background: var(--navy2);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    position: relative;
+  }
+
+  .dashboard-panel .panel-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal);
+    margin-bottom: 0.35rem;
+  }
+
+  .dashboard-panel h5 { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+  .dashboard-panel p { font-size: 0.78rem; color: var(--muted); margin: 0; line-height: 1.45; }
+
+  .panel-number {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.75rem;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--teal3);
+    border: 1px solid var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  /* ── alert workflow diagram (new in v2) ── */
+  .alert-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    background: var(--navy3);
+    border: 1px solid rgba(0,180,216,0.15);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .flow-box {
+    flex: 1;
+    background: var(--navy2);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 7px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--offwht);
+    text-align: center;
+  }
+
+  .flow-box.highlight { border-color: var(--teal); color: var(--teal); font-weight: 600; }
+  .flow-box.danger { border-color: var(--orange); color: var(--orange); }
+  .flow-box.success { border-color: var(--green); color: var(--green); }
+
+  .flow-arrow { color: var(--teal); opacity: 0.5; font-size: 1rem; flex-shrink: 0; }
+  .flow-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-align: center; }
+
+  .site-footer {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0,180,216,0.12);
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--teal3); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .main { padding: 1.5rem 1.25rem 4rem; }
+    .req-grid, .step-detail, .dashboard-diagram { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span class="version-badge">REVISED · v2.0</span>
+      <h2>AI Campus Security<br>User Guide</h2>
+      <p>Syracuse University DPS</p>
+    </div>
+
+    <!-- START HERE shortcut — added in v2 based on testing -->
+    <a href="#start-here" class="start-here-nav">
+      <span>▶ Start Here</span>
+      <span>New? Begin with the workflow overview</span>
+    </a>
+
+    <span class="nav-section-label">Contents</span>
+    <a href="#overview"      class="nav-link"><span class="icon">◈</span> Overview</a>
+    <a href="#requirements"  class="nav-link"><span class="icon">◈</span> Requirements</a>
+    <a href="#directions"    class="nav-link"><span class="icon">◈</span> Directions</a>
+
+    <div class="nav-sub">
+      <a href="#step-login"    class="nav-link">1. Logging In</a>
+      <a href="#step-dashboard"class="nav-link">2. Dashboard Layout</a>
+      <a href="#step-alerts"   class="nav-link">3. Responding to Alerts</a>
+      <a href="#step-facial"   class="nav-link">4. Facial Recognition</a>
+      <a href="#step-behavior" class="nav-link">5. Behavior Detection</a>
+      <a href="#step-reports"  class="nav-link">6. Filing Reports</a>
+      <a href="#step-errors"   class="nav-link">7. System Errors</a>
+    </div>
+
+    <a href="#supplemental"  class="nav-link"><span class="icon">◈</span> Supplemental</a>
+    <div class="nav-sub">
+      <a href="#faq"         class="nav-link">FAQ</a>
+      <a href="#troubleshoot"class="nav-link">Troubleshooting</a>
+      <a href="#ethics"      class="nav-link">Ethics &amp; Privacy</a>
+      <a href="#ai-usage"    class="nav-link">AI Usage Appendix</a>
+    </div>
+
+    <span class="nav-section-label">Reference</span>
+    <a href="#quick-ref"     class="nav-link"><span class="icon">◈</span> Quick Reference</a>
+    <a href="#changes"       class="nav-link"><span class="icon">◈</span> What Changed (v1→v2)</a>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+      <p class="hero-eyebrow">WRT 307 · Instructions Project · Syracuse University</p>
+      <h1>AI Campus Security<br><span>Platform User Guide</span></h1>
+      <p>A step-by-step instruction set for campus security officers using the AI-powered surveillance, facial recognition, and alert-response system deployed by Syracuse University Department of Public Safety.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><strong>Version</strong> v2.0 — Post-Test Revised</div>
+        <div class="hero-meta-item"><strong>Authors</strong> Krikorian, Smith, Macleod, Mack</div>
+        <div class="hero-meta-item"><strong>Date</strong> March 2026</div>
+        <div class="hero-meta-item"><strong>Audience</strong> DPS Officers &amp; Security Staff</div>
+      </div>
+    </div>
+
+    <!-- VERSION BANNER -->
+    <div class="version-banner">
+      <span class="icon">✓</span>
+      <p><strong>Revised Version (v2.0) — Post Usability Testing.</strong> This version was updated after conducting usability tests with 3 participants in March 2026. Key changes include a new "Start Here" section, an expanded dashboard layout diagram, a visual alert decision flow, and clarified step language throughout. See <a href="#changes" style="color:var(--green)">What Changed</a> for a full list.</p>
+    </div>
+
+    <!-- QUICK NAV -->
+    <div class="quick-nav">
+      <a href="#start-here">▶ Start Here</a>
+      <a href="#overview">Overview</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#directions">Directions</a>
+      <a href="#faq">FAQ</a>
+      <a href="#troubleshoot">Troubleshooting</a>
+      <a href="#ethics">Ethics</a>
+      <a href="#changes">What Changed</a>
+    </div>
+
+    <!-- ── START HERE (NEW IN V2) ── -->
+    <div class="start-here-block" id="start-here">
+      <p class="sh-label">▶ Start Here — New to the System?</p>
+      <h3>Your Core Workflow at a Glance</h3>
+      <p style="font-size:0.93rem; color:var(--muted); margin-bottom:1.1rem;">Before diving into any step, here is the complete officer workflow from login to end of shift. Every step in this guide follows this order.</p>
+      <div class="workflow-steps">
+        <div class="wf-step"><span class="num">1</span> Log In</div>
+        <span class="wf-arrow">→</span>
+        <div class="wf-step"><span class="num">2</span> Read Dashboard</div>
+        <span class="wf-arrow">→</span>
+        <div class="wf-step"><span class="num">3</span> Review Alerts</div>
+        <span class="wf-arrow">→</span>
+        <div class="wf-step"><span class="num">4</span> Verify Footage</div>
+        <span class="wf-arrow">→</span>
+        <div class="wf-step"><span class="num">5</span> Confirm or Dismiss</div>
+        <span class="wf-arrow">→</span>
+        <div class="wf-step"><span class="num">6</span> File Report</div>
+        <span class="wf-arrow">→</span>
+        <div class="wf-step"><span class="num">7</span> Log Out</div>
+      </div>
+      <div class="callout callout-success" style="margin-top:1rem; margin-bottom:0;">
+        <span class="icon">✓</span>
+        <div><strong>The most important rule in the entire system:</strong> You must watch footage before you confirm any alert. The AI detects — you decide. Every action you take is logged under your badge number.</div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 1: OVERVIEW ── -->
+    <section class="section" id="overview">
+      <p class="section-label">Section 01</p>
+      <h2>Introduction &amp; Overview</h2>
+
+      <p>Syracuse University's Department of Public Safety (DPS) has implemented an AI-powered campus security platform integrating three core technologies: <strong>video analytics</strong>, <strong>facial recognition</strong>, and <strong>behavior-detection software</strong>. This guide explains how to operate that platform responsibly and effectively.</p>
+
+      <h3>What Problem Does This Solve?</h3>
+      <p>Campus safety incidents traditionally require officers to manually monitor dozens of camera feeds across a large campus. The AI platform addresses this by:</p>
+
+      <ul class="styled">
+        <li>Automatically detecting unusual behavior and issuing real-time alerts</li>
+        <li>Allowing rapid facial recognition checks when needed for investigations</li>
+        <li>Reducing footage review time after an incident</li>
+        <li>Improving situational awareness across all monitored areas simultaneously</li>
+      </ul>
+
+      <div class="callout callout-warn">
+        <span class="icon">⚠</span>
+        <div><strong>Human judgment is always required.</strong> This system is a decision-support tool, not an authority. No alert or facial recognition match should result in any action without officer verification first. AI outputs are starting points for investigation — not conclusions.</div>
+      </div>
+
+      <h3>Who This Guide Is For</h3>
+      <p>DPS officers and security staff who will use the platform day-to-day. It assumes basic computer familiarity and standard security procedure knowledge, but no prior experience with AI tools.</p>
+
+      <h3>What This Guide Covers</h3>
+      <ul class="styled">
+        <li>Logging into the system securely</li>
+        <li>Navigating and understanding the main dashboard</li>
+        <li>Understanding and responding to AI-generated alerts</li>
+        <li>Using the facial recognition tool appropriately</li>
+        <li>Reviewing behavior detection events</li>
+        <li>Filing incident reports</li>
+        <li>Handling system errors and failures</li>
+      </ul>
+    </section>
+
+    <!-- ── SECTION 2: REQUIREMENTS ── -->
+    <section class="section" id="requirements">
+      <p class="section-label">Section 02</p>
+      <h2>Requirements</h2>
+
+      <p>Before you begin, confirm you have everything below. Contact your supervisor or IT if anything is missing.</p>
+
+      <div class="req-grid">
+        <div class="req-card">
+          <div class="req-label">Software</div>
+          <h4>Google Chrome (v120+)</h4>
+          <p>Platform is optimized for Chrome. Firefox supported. Safari and Edge may have display issues.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Access Level</div>
+          <h4>DPS Officer Account</h4>
+          <p>Active DPS officer-level account required. Facial recognition access requires separate supervisor approval.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Network</div>
+          <h4>SU Secure Wi-Fi or VPN</h4>
+          <p>Only accessible on the campus network or DPS VPN when off-campus.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Authentication</div>
+          <h4>Two-Factor (DUO)</h4>
+          <p>DUO required at every login. Have your DUO device ready before starting.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Hardware</div>
+          <h4>Department-Issued Device</h4>
+          <p>Only department-issued laptops or desktops. Personal devices not permitted.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Training</div>
+          <h4>Platform Orientation (30 min)</h4>
+          <p>Complete orientation before using this guide. Contact training@dps.syr.edu if not yet completed.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <span class="icon">ℹ</span>
+        <div>Can't log in or account locked? Contact DPS IT Help Desk: <strong>dpshelp@syr.edu</strong> or extension <strong>x3-9999</strong>. Do not share credentials.</div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3: DIRECTIONS ── -->
+    <section class="section" id="directions">
+      <p class="section-label">Section 03</p>
+      <h2>Directions</h2>
+
+      <p>Follow these steps in order. Each includes an expected outcome — if your screen doesn't match, go to <a href="#troubleshoot" style="color:var(--teal)">Troubleshooting</a>. Steps marked <span class="tag tag-green" style="font-size:0.65rem;">REVISED</span> were updated based on usability testing feedback.</p>
+
+      <div class="steps">
+
+        <!-- STEP 1 -->
+        <div class="step" id="step-login">
+          <div class="step-left">
+            <div class="step-num">01</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <h4>Logging Into the System</h4>
+            <p>Open Chrome and go to <strong>security.syr.edu/dps</strong>. Enter your DPS username and password, then complete DUO authentication when prompted.</p>
+            <div class="screenshot" style="padding:0; background:transparent; border:none;">
+  <img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgOTAwIDU2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxwYXR0ZXJuIGlkPSJoZXgxIiB4PSIwIiB5PSIwIiB3aWR0aD0iNjAiIGhlaWdodD0iNTIiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1LDEgNDUsMSA2MCwyNiA0NSw1MSAxNSw1MSAwLDI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMEI0RDgiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjEyIi8+CiAgICA8L3BhdHRlcm4+CiAgPC9kZWZzPgogIDwhLS0gYmcgLS0+CiAgPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI1NjAiIGZpbGw9IiMwRDFCMkEiLz4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgZmlsbD0idXJsKCNoZXgxKSIvPgogIDwhLS0gdG9wIGJhciAtLT4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUyIiBmaWxsPSIjMEExNTIwIi8+CiAgPHRleHQgeD0iMjgiIHk9IjMzIiBmaWxsPSIjMDBCNEQ4IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iYm9sZCIgbGV0dGVyLXNwYWNpbmc9IjIiPkRQUyDCtyBTRUNVUkUgU1VSVkVJTExBTkNFIFBMQVRGT1JNPC90ZXh0PgogIDxjaXJjbGUgY3g9Ijg2MCIgY3k9IjI2IiByPSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBCNEQ4IiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMC41Ii8+CiAgPHRleHQgeD0iODU2IiB5PSIzMSIgZmlsbD0iIzAwQjREOCIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSI+PzwvdGV4dD4KICA8IS0tIGNlbnRlciBjYXJkIC0tPgogIDxyZWN0IHg9IjMwMCIgeT0iMTEwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM2MCIgcng9IjEwIiBmaWxsPSIjMUIyQTNCIi8+CiAgPHJlY3QgeD0iMzAwIiB5PSIxMTAiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzYwIiByeD0iMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4yNSkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDwhLS0gbG9nbyB0YXJnZXQgLS0+CiAgPGNpcmNsZSBjeD0iNDUwIiBjeT0iMTc4IiByPSIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBCNEQ4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIxNzgiIHI9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMEI0RDgiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0NTAiIGN5PSIxNzgiIHI9IjkiIGZpbGw9IiMwMEI0RDgiIG9wYWNpdHk9IjAuOSIvPgogIDxsaW5lIHgxPSI0MTQiIHkxPSIxNzgiIHgyPSI0MjciIHkyPSIxNzgiIHN0cm9rZT0iIzAwQjREOCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDxsaW5lIHgxPSI0NzMiIHkxPSIxNzgiIHgyPSI0ODYiIHkyPSIxNzgiIHN0cm9rZT0iIzAwQjREOCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDxsaW5lIHgxPSI0NTAiIHkxPSIxNDIiIHgyPSI0NTAiIHkyPSIxNTUiIHN0cm9rZT0iIzAwQjREOCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDxsaW5lIHgxPSI0NTAiIHkxPSIyMDEiIHgyPSI0NTAiIHkyPSIyMTQiIHN0cm9rZT0iIzAwQjREOCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDx0ZXh0IHg9IjQ1MCIgeT0iMjMzIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjIiPkNBTVBVUyBTRUNVUklUWTwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjI0OSIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMSI+T0ZGSUNFUiBMT0dJTiBQT1JUQUw8L3RleHQ+CiAgPCEtLSB1c2VybmFtZSAtLT4KICA8dGV4dCB4PSIzMjYiIHk9IjI4MyIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPkRQUyBVc2VybmFtZTwvdGV4dD4KICA8cmVjdCB4PSIzMjYiIHk9IjI4OSIgd2lkdGg9IjI0OCIgaGVpZ2h0PSIzNCIgcng9IjUiIGZpbGw9IiMyNDM0NDgiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4zKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMzQwIiB5PSIzMTIiIGZpbGw9IiM5MEI0QzUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIj5vZmZpY2VyLmoucmV5bm9sZHM8L3RleHQ+CiAgPCEtLSBwYXNzd29yZCAtLT4KICA8dGV4dCB4PSIzMjYiIHk9IjM0MCIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPlBhc3N3b3JkPC90ZXh0PgogIDxyZWN0IHg9IjMyNiIgeT0iMzQ2IiB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjM0IiByeD0iNSIgZmlsbD0iIzI0MzQ0OCIgc3Ryb2tlPSJyZ2JhKDAsMTgwLDIxNiwwLjQpIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjM0MCIgeT0iMzY5IiBmaWxsPSIjOTBCNEM1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgbGV0dGVyLXNwYWNpbmc9IjQiPuKAouKAouKAouKAouKAouKAouKAouKAouKAouKAojwvdGV4dD4KICA8IS0tIERVTyAtLT4KICA8cmVjdCB4PSIzMjYiIHk9IjM5NiIgd2lkdGg9IjI0OCIgaGVpZ2h0PSIzNCIgcng9IjUiIGZpbGw9InJnYmEoMCwxODAsMjE2LDAuMDgpIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMykiIHN0cm9rZS13aWR0aD0iMSIvPgogIDxjaXJjbGUgY3g9IjM0NSIgY3k9IjQxMyIgcj0iOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBCNEQ4IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDx0ZXh0IHg9IjM2MiIgeT0iNDE4IiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+RFVPIEF1dGhlbnRpY2F0aW9uIFJlcXVpcmVkPC90ZXh0PgogIDwhLS0gbG9naW4gYnRuIC0tPgogIDxyZWN0IHg9IjMyNiIgeT0iNDQyIiB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjM4IiByeD0iNiIgZmlsbD0iIzAwN0E5NiIvPgogIDx0ZXh0IHg9IjQ1MCIgeT0iNDY2IiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjIiPlNJR04gSU4gU0VDVVJFTFk8L3RleHQ+CiAgPCEtLSBjYWxsb3V0IGFycm93IC0tPgogIDxyZWN0IHg9IjYxNiIgeT0iMjgyIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjY0IiByeD0iNiIgZmlsbD0icmdiYSg2MSwyMTQsMTQwLDAuMSkiIHN0cm9rZT0icmdiYSg2MSwyMTQsMTQwLDAuNCkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjYyNiIgeT0iMzAwIiBmaWxsPSIjM0RENjhDIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9ImJvbGQiPuKckyBFWFBFQ1RFRCBSRVNVTFQ8L3RleHQ+CiAgPHRleHQgeD0iNjI2IiB5PSIzMTciIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5BZnRlciBsb2dpbjogZGFzaGJvYXJkIGxvYWRzLjwvdGV4dD4KICA8dGV4dCB4PSI2MjYiIHk9IjMzMiIgZmlsbD0iI0U4RjRGOCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPk5hbWUgKyBiYWRnZSBzaG93biB0b3AtcmlnaHQuPC90ZXh0PgogIDxsaW5lIHgxPSI2MTYiIHkxPSIzMTQiIHgyPSI1NzQiIHkyPSIzMTQiIHN0cm9rZT0iIzNERDY4QyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQsMyIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+CiAgPGRlZnM+PG1hcmtlciBpZD0iYXJyIiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiByZWZYPSI2IiByZWZZPSIzIiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wLDAgTDAsNiBMOCwzIHoiIGZpbGw9IiMzREQ2OEMiLz48L21hcmtlcj48L2RlZnM+CiAgPCEtLSBib3R0b20gbm90ZSAtLT4KICA8dGV4dCB4PSI0NTAiIHk9IjUzMCIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlVzZSBkZXBhcnRtZW50LWlzc3VlZCBkZXZpY2Ugb25seSDCtyBTVSBTZWN1cmUgTmV0d29yayByZXF1aXJlZDwvdGV4dD4KPC9zdmc+" alt="Login Screen" style="width:100%; border-radius:8px; border:1px solid rgba(0,180,216,0.25); display:block;" />
+</div>
+            <div class="callout callout-success">
+              <span class="icon">✓</span>
+              <div><strong>Expected result:</strong> You are taken to the main dashboard. Your name and badge number appear in the top-right corner.</div>
+            </div>
+            <div class="callout callout-warn">
+              <span class="icon">⚠</span>
+              <div>If you see "Account Locked," do not attempt to log in again. Call the Help Desk immediately at x3-9999.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 — REVISED in v2 -->
+        <div class="step" id="step-dashboard">
+          <div class="step-left">
+            <div class="step-num">02</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <span class="revised-note">✎ Revised in v2.0 — Dashboard diagram added based on user testing</span>
+            <h4>Navigating the Dashboard</h4>
+            <p>When you first log in, you will see four panels. <strong>Learn these before responding to any alert.</strong> The diagram below shows exactly what each panel does and where it is located on your screen.</p>
+
+            <!-- NEW: Visual dashboard diagram -->
+            <div class="dashboard-diagram">
+              <div class="dashboard-panel">
+                <div class="panel-number">1</div>
+                <div class="panel-label">Top Left</div>
+                <h5>Live Feed Grid</h5>
+                <p>Active camera feeds. Click any feed to go full-screen. Feeds with a yellow border have an active alert attached.</p>
+              </div>
+              <div class="dashboard-panel">
+                <div class="panel-number">2</div>
+                <div class="panel-label">Top Right</div>
+                <h5>Alert Queue</h5>
+                <p>All active AI-generated alerts. <strong style="color:var(--orange);">Red</strong> = High Priority. <strong style="color:#F5C842;">Yellow</strong> = Review Needed. <strong style="color:var(--teal);">Blue</strong> = Info only.</p>
+              </div>
+              <div class="dashboard-panel">
+                <div class="panel-number">3</div>
+                <div class="panel-label">Bottom Left</div>
+                <h5>Incident Log</h5>
+                <p>Records of all alerts you have reviewed and closed this shift. Closed alerts remain here for 72 hours.</p>
+              </div>
+              <div class="dashboard-panel">
+                <div class="panel-number">4</div>
+                <div class="panel-label">Bottom Right</div>
+                <h5>System Status</h5>
+                <p>Camera connectivity, server status, and your current access level. Check here first if anything seems wrong.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info">
+              <span class="icon">ℹ</span>
+              <div><strong>Your access level matters.</strong> Your System Status panel shows your role (OFFICER or FR-ENABLED). If facial recognition tools are grayed out in the menu, your account does not have FR access. Contact your supervisor, not IT.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 — REVISED in v2 -->
+        <div class="step" id="step-alerts">
+          <div class="step-left">
+            <div class="step-num">03</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <span class="revised-note">✎ Revised in v2.0 — Decision flow diagram added based on user testing</span>
+            <h4>Responding to AI Alerts</h4>
+            <p>Every alert requires a decision. Use the decision flow below — do not skip directly to clicking Confirm.</p>
+
+            <!-- NEW: Visual alert flow -->
+            <div class="alert-flow">
+              <p class="flow-label">Alert Decision Flow</p>
+              <div class="flow-row">
+                <div class="flow-box highlight">Alert appears in queue</div>
+              </div>
+              <div class="flow-row" style="justify-content:center;"><span class="flow-arrow">↓</span></div>
+              <div class="flow-row">
+                <div class="flow-box">Click alert → Watch full footage clip</div>
+              </div>
+              <div class="flow-row" style="justify-content:center;"><span class="flow-arrow">↓</span></div>
+              <div class="flow-row" style="gap:0.75rem;">
+                <div class="flow-box success">Footage confirms threat → Click <strong>Confirm</strong> → File Report</div>
+                <div class="flow-box">Unclear footage → Click <strong>Escalate</strong> → Notify supervisor</div>
+                <div class="flow-box danger">No real threat → Click <strong>False Positive</strong> → Log reason</div>
+              </div>
+            </div>
+
+            <table class="decision-table" style="margin-top:1.25rem;">
+              <thead>
+                <tr><th>Alert Type</th><th>What It Means</th><th>Your First Step</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="tag tag-orange">RED — High</span></td>
+                  <td>AI detected potential immediate threat</td>
+                  <td>View live feed. Do NOT dispatch until you visually confirm.</td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-teal">YELLOW — Review</span></td>
+                  <td>AI flagged unusual behavior requiring human assessment</td>
+                  <td>Review the 30-second clip. Mark Confirmed or False Positive.</td>
+                </tr>
+                <tr>
+                  <td><span class="tag tag-green">BLUE — Info</span></td>
+                  <td>System notification (camera offline, maintenance)</td>
+                  <td>Acknowledge and log. No field action typically required.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-warn">
+              <span class="icon">⚠</span>
+              <div><strong>Never confirm an alert without watching the footage.</strong> Clicking Confirm logs a human-verified incident and may trigger dispatch. You are accountable for every Confirm you click.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 — REVISED in v2 -->
+        <div class="step" id="step-facial">
+          <div class="step-left">
+            <div class="step-num">04</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <span class="revised-note">✎ Revised in v2.0 — Clarified what "Confirm Match" saves to the system</span>
+            <h4>Using the Facial Recognition Tool</h4>
+            <p>Available to officers with <span class="tag tag-orange">FR-ENABLED</span> access only (check System Status panel). To run a facial recognition check:</p>
+
+            <ol class="styled">
+              <li>Click <strong>Tools</strong> in the top navigation, then select <strong>Facial Recognition</strong>.</li>
+              <li>Upload a still frame or enter a case number to pull footage automatically.</li>
+              <li>The system returns a confidence score (0–100%) and associated records.</li>
+              <li>Before results display, the system requires you to enter: your badge number, case number, and reason for the search. <strong>This is mandatory and cannot be skipped.</strong></li>
+              <li>Review the result. If you click <strong>Confirm Match</strong>, this action is permanently logged to the case file and may be reviewed by supervisors. The matched individual's record is flagged for follow-up.</li>
+              <li>If you click <strong>False Positive</strong>, the match is dismissed and your badge number is logged with the reason you provided.</li>
+            </ol>
+
+            <div class="callout callout-warn">
+              <span class="icon">⚠</span>
+              <div><strong>Confidence below 85% = inconclusive.</strong> Do not take action. Escalate to your supervisor. Research shows these systems carry higher error rates for women and people with darker skin tones — apply extra scrutiny at any match below 95%.</div>
+            </div>
+
+            <div class="callout callout-info">
+              <span class="icon">ℹ</span>
+              <div><strong>What "Confirm Match" actually does:</strong> It permanently attaches the match result to the open case file, flags the individual's record for supervisor review, and notates your badge number as the confirming officer. It does <em>not</em> automatically dispatch or arrest anyone — it is a documentation action only.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step" id="step-behavior">
+          <div class="step-left">
+            <div class="step-num">05</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <h4>Reviewing Behavior Detection Events</h4>
+            <p>The behavior detection module flags movements or patterns that deviate from normal campus activity — loitering, unusual crowd formations, or unattended objects.</p>
+            <ol class="styled">
+              <li>In the Alert Queue, filter by <strong>Type: Behavior</strong> using the dropdown at the top of the queue.</li>
+              <li>Click the event to open the timeline view — shows the 2-minute window before and after the flag.</li>
+              <li>Use the timeline scrubber to review context both before and after the flagged moment.</li>
+              <li>Mark as <strong>Resolved</strong>, <strong>Monitor</strong>, or <strong>Escalate</strong>. If you mark Monitor, the event resurfaces in 15 minutes for re-review.</li>
+            </ol>
+            <div class="callout callout-info">
+              <span class="icon">ℹ</span>
+              <div>Behavior detection has a known false-positive rate. Student protest gatherings, performances, and large class changes may trigger flags. Always review the full 2-minute window — context is everything.</div>
+            </div>
+<div class="screenshot" style="padding:0; background:transparent; border:none;"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgOTAwIDU2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgZmlsbD0iIzBEMUIyQSIvPgogIDxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDYiIGZpbGw9IiMwQTE1MjAiLz4KICA8dGV4dCB4PSIxOCIgeT0iMjgiIGZpbGw9IiMwMEI0RDgiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZXR0ZXItc3BhY2luZz0iMS41Ij5EUFMgU1VSVkVJTExBTkNFIFBMQVRGT1JNICDCtyAgQkVIQVZJT1IgREVURUNUSU9OICDCtyAgRVZFTlQgREVUQUlMPC90ZXh0PgogIDx0ZXh0IHg9IjE4IiB5PSI2MCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPlVudXN1YWwgTG9pdGVyaW5nIOKAlCBRdWFkIE5vcnRoPC90ZXh0PgogIDx0ZXh0IHg9IjE4IiB5PSI3OCIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiPkV2ZW50IElEOiBCRUgtMjAyNjAzMjItMDAxOSAgwrcgIENBTS0wNiAgwrcgIER1cmF0aW9uIGZsYWdnZWQ6IDJoIDE0bWluICDCtyAgVHJpZ2dlcmVkOiAxNDoxODwvdGV4dD4KICA8IS0tIHRpbWVsaW5lIGJhciAtLT4KICA8cmVjdCB4PSIxOCIgeT0iOTUiIHdpZHRoPSI4NjQiIGhlaWdodD0iNTAiIHJ4PSI2IiBmaWxsPSIjMUIyQTNCIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjMwIiB5PSIxMTIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjEiPjItTUlOVVRFIFJFVklFVyBXSU5ET1cg4oCUIFVTRSBTQ1JVQkJFUiBUTyBOQVZJR0FURTwvdGV4dD4KICA8cmVjdCB4PSIzMCIgeT0iMTIwIiB3aWR0aD0iODQwIiBoZWlnaHQ9IjEyIiByeD0iNiIgZmlsbD0iIzI0MzQ0OCIvPgogIDxyZWN0IHg9IjMwIiB5PSIxMjAiIHdpZHRoPSIzODAiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjMDA3QTk2IiBvcGFjaXR5PSIwLjYiLz4KICA8cmVjdCB4PSIzODAiIHk9IjExNiIgd2lkdGg9IjMiIGhlaWdodD0iMjAiIHJ4PSIxIiBmaWxsPSIjMDBCNEQ4Ii8+CiAgPHJlY3QgeD0iMzcwIiB5PSIxMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIxOCIgcng9IjMiIGZpbGw9IiMwMDdBOTYiLz4KICA8dGV4dCB4PSIzODEiIHk9IjEyOSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4peA4pa2PC90ZXh0PgogIDx0ZXh0IHg9IjMwIiB5PSIxNTUiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOCI+MTI6MDQ8L3RleHQ+CiAgPHRleHQgeD0iODUwIiB5PSIxNTUiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOCIgdGV4dC1hbmNob3I9ImVuZCI+MTQ6MTg8L3RleHQ+CiAgPHRleHQgeD0iMzgxIiB5PSIxNTUiIGZpbGw9IiNGNDg0NUYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4payIEZMQUc6IDEzOjUyPC90ZXh0PgoKICA8IS0tIG1haW4gdmlkZW8gcGFuZWwgLS0+CiAgPGRlZnM+CiAgICA8cGF0dGVybiBpZD0iaGV4NSIgeD0iMCIgeT0iMCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjM1IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBvbHlnb24gcG9pbnRzPSIxMCwxIDMwLDEgNDAsMTcuNSAzMCwzNCAxMCwzNCAwLDE3LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwQjREOCIgc3Ryb2tlLXdpZHRoPSIwLjQiIG9wYWNpdHk9IjAuMTIiLz4KICAgIDwvcGF0dGVybj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMTgiIHk9IjE2NSIgd2lkdGg9IjU2MCIgaGVpZ2h0PSIyOTAiIHJ4PSI2IiBmaWxsPSJ1cmwoI2hleDUpIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjMwIiB5PSIxODQiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOCI+4pePIENBTS0wNiAgUVVBRCBOT1JUSCAgwrcgIDEzOjUyOjE0PC90ZXh0PgogIDwhLS0gc3ViamVjdHMgb24gcXVhZCAtLT4KICA8ZWxsaXBzZSBjeD0iMjIwIiBjeT0iMzAwIiByeD0iMTgiIHJ5PSIxOCIgZmlsbD0icmdiYSgyNDQsMTMyLDk1LDAuMikiIHN0cm9rZT0iI0Y0ODQ1RiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjMsMiIvPgogIDx0ZXh0IHg9IjIyMCIgeT0iMzMwIiBmaWxsPSIjRjQ4NDVGIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNVQkpFQ1QgQTwvdGV4dD4KICA8ZWxsaXBzZSBjeD0iMjYwIiBjeT0iMzIwIiByeD0iMTYiIHJ5PSIxNiIgZmlsbD0icmdiYSgyNDQsMTMyLDk1LDAuMTUpIiBzdHJva2U9IiNGNDg0NUYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMywyIi8+CiAgPHRleHQgeD0iMjYwIiB5PSIzNDgiIGZpbGw9IiNGNDg0NUYiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U1VCSkVDVCBCPC90ZXh0PgogIDx0ZXh0IHg9IjI5MCIgeT0iMjc4IiBmaWxsPSIjRjVDODQyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSJib2xkIj5MT0lURVJJTkcgRkxBRzwvdGV4dD4KICA8dGV4dCB4PSIyOTAiIHk9IjI5MiIgZmlsbD0iI0Y1Qzg0MiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI4Ij5EdXJhdGlvbjogMmggMTRtPC90ZXh0PgogIDwhLS0gYmVuY2ggb3V0bGluZSAtLT4KICA8cmVjdCB4PSIxOTAiIHk9IjM0MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxNSIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4yKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMjUwIiB5PSIzNjgiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QkVOQ0ggQVJFQTwvdGV4dD4KICA8IS0tIGhlYXRtYXAgb3ZlcmxheSBsZWdlbmQgLS0+CiAgPHJlY3QgeD0iNDMwIiB5PSIxNzUiIHdpZHRoPSIxMzYiIGhlaWdodD0iNTAiIHJ4PSI0IiBmaWxsPSJyZ2JhKDEzLDI3LDQyLDAuODUpIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjQzOCIgeT0iMTkyIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjciPkRXRUxMIFRJTUUgT1ZFUkxBWTwvdGV4dD4KICA8cmVjdCB4PSI0MzgiIHk9IjE5OSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSJyZ2JhKDI0NCwxMzIsOTUsMC43KSIvPgogIDx0ZXh0IHg9IjUwNCIgeT0iMjA3IiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI4Ij4gJmd0OzJoPC90ZXh0PgogIDxyZWN0IHg9IjQzOCIgeT0iMjEyIiB3aWR0aD0iNjAiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9InJnYmEoMjQ1LDIwMCw2NiwwLjUpIi8+CiAgPHRleHQgeD0iNTA0IiB5PSIyMjAiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiPiAzMOKAkzEyMG08L3RleHQ+CgogIDwhLS0gcmlnaHQ6IGRlY2lzaW9uIHBhbmVsIC0tPgogIDxyZWN0IHg9IjU5NCIgeT0iMTY1IiB3aWR0aD0iMjg4IiBoZWlnaHQ9IjI5MCIgcng9IjYiIGZpbGw9IiMxQjJBM0IiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4yKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNjA4IiB5PSIxODUiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgbGV0dGVyLXNwYWNpbmc9IjEiPkVWRU5UIEFOQUxZU0lTPC90ZXh0PgogIDxsaW5lIHgxPSI2MDAiIHkxPSIxOTIiIHgyPSI4NzYiIHkyPSIxOTIiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4xKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNjA4IiB5PSIyMTIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5CZWhhdmlvciBUeXBlPC90ZXh0Pjx0ZXh0IHg9Ijc0MCIgeT0iMjEyIiBmaWxsPSIjRjQ4NDVGIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+TG9pdGVyaW5nPC90ZXh0PgogIDx0ZXh0IHg9IjYwOCIgeT0iMjMyIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+U3ViamVjdHMgRGV0ZWN0ZWQ8L3RleHQ+PHRleHQgeD0iNzQwIiB5PSIyMzIiIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj4yPC90ZXh0PgogIDx0ZXh0IHg9IjYwOCIgeT0iMjUyIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+RHVyYXRpb248L3RleHQ+PHRleHQgeD0iNzQwIiB5PSIyNTIiIGZpbGw9IiNGNDg0NUYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj4yaCAxNG08L3RleHQ+CiAgPHRleHQgeD0iNjA4IiB5PSIyNzIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5BSSBDb25maWRlbmNlPC90ZXh0Pjx0ZXh0IHg9Ijc0MCIgeT0iMjcyIiBmaWxsPSIjRjVDODQyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+NzQlPC90ZXh0PgogIDx0ZXh0IHg9IjYwOCIgeT0iMjkyIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+UHJpb3IgRmxhZ3MgKDMwZCk8L3RleHQ+PHRleHQgeD0iNzQwIiB5PSIyOTIiIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5Ob25lPC90ZXh0PgogIDxsaW5lIHgxPSI2MDAiIHkxPSIzMDYiIHgyPSI4NzYiIHkyPSIzMDYiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4xKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNjA4IiB5PSIzMjQiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgbGV0dGVyLXNwYWNpbmc9IjEiPllPVVIgREVDSVNJT048L3RleHQ+CiAgPHJlY3QgeD0iNjA4IiB5PSIzMzIiIHdpZHRoPSIyNTgiIGhlaWdodD0iMzIiIHJ4PSI1IiBmaWxsPSJyZ2JhKDYxLDIxNCwxNDAsMC4xMikiIHN0cm9rZT0icmdiYSg2MSwyMTQsMTQwLDAuNCkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjczNyIgeT0iMzUzIiBmaWxsPSIjM0RENjhDIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+UkVTT0xWRUQ8L3RleHQ+CiAgPHJlY3QgeD0iNjA4IiB5PSIzNzIiIHdpZHRoPSIxMjIiIGhlaWdodD0iMzIiIHJ4PSI1IiBmaWxsPSJyZ2JhKDAsMTgwLDIxNiwwLjEpIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMzUpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSI2NjkiIHk9IjM5MyIgZmlsbD0iIzAwQjREOCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NT05JVE9SIOKGujwvdGV4dD4KICA8cmVjdCB4PSI3NDQiIHk9IjM3MiIgd2lkdGg9IjEyMiIgaGVpZ2h0PSIzMiIgcng9IjUiIGZpbGw9InJnYmEoMjQ1LDIwMCw2NiwwLjEpIiBzdHJva2U9InJnYmEoMjQ1LDIwMCw2NiwwLjM1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iODA1IiB5PSIzOTMiIGZpbGw9IiNGNUM4NDIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RVNDQUxBVEU8L3RleHQ+CiAgPHJlY3QgeD0iNjA4IiB5PSI0MTIiIHdpZHRoPSIyNTgiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSJyZ2JhKDAsMTgwLDIxNiwwLjA2KSIvPgogIDx0ZXh0IHg9IjczNyIgeT0iNDMwIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Nb25pdG9yOiByZXN1cmZhY2VzIGluIDE1IG1pbjwvdGV4dD4KICA8IS0tIGNvbnRleHQgbm90ZSAtLT4KICA8cmVjdCB4PSIxOCIgeT0iNDY1IiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjQwIiByeD0iNSIgZmlsbD0icmdiYSgwLDE4MCwyMTYsMC4wNykiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4yKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iMzAiIHk9IjQ4MyIgZmlsbD0iIzAwQjREOCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI4IiBmb250LXdlaWdodD0iYm9sZCI+4oS5IENPTlRFWFQgTk9URTwvdGV4dD4KICA8dGV4dCB4PSIzMCIgeT0iNDk3IiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+QmVoYXZpb3IgZGV0ZWN0aW9uIGhhcyBrbm93biBmYWxzZS1wb3NpdGl2ZSByYXRlcy4gU3R1ZGVudCBnYXRoZXJpbmdzLCBwcm90ZXN0cywgYW5kIGNsYXNzIGNoYW5nZXMgbWF5IHRyaWdnZXIgZmxhZ3MuPC90ZXh0Pgo8L3N2Zz4=" alt="Behavior Detection Timeline" style="width:100%; border-radius:8px; border:1px solid rgba(0,180,216,0.25); display:block;" /></div>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step" id="step-reports">
+          <div class="step-left">
+            <div class="step-num">06</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <h4>Filing an Incident Report</h4>
+            <p>Any alert you confirm as a real incident must be followed by an incident report before end of shift.</p>
+            <ol class="styled">
+              <li>From the confirmed alert, click <strong>File Report</strong>.</li>
+              <li>Complete all required fields: location, alert type, time, your observations, and actions taken.</li>
+              <li>Attach relevant footage using <strong>Attach Evidence</strong>.</li>
+              <li>Click <strong>Submit</strong>. You will receive a case number — record it in your shift log.</li>
+            </ol>
+            <div class="callout callout-info">
+              <span class="icon">ℹ</span>
+              <div>Reports cannot be deleted once submitted. Use the <strong>Amendment</strong> function for corrections. Contact your supervisor for substantive changes.</div>
+            </div>
+<div class="screenshot" style="padding:0; background:transparent; border:none;"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgOTAwIDU2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgZmlsbD0iIzBEMUIyQSIvPgogIDxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDYiIGZpbGw9IiMwQTE1MjAiLz4KICA8dGV4dCB4PSIxOCIgeT0iMjgiIGZpbGw9IiMwMEI0RDgiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZXR0ZXItc3BhY2luZz0iMS41Ij5EUFMgU1VSVkVJTExBTkNFIFBMQVRGT1JNICDCtyAgRklMRSBJTkNJREVOVCBSRVBPUlQ8L3RleHQ+CiAgPHJlY3QgeD0iMTgiIHk9IjU2IiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjI0IiByeD0iNCIgZmlsbD0icmdiYSg2MSwyMTQsMTQwLDAuMSkiIHN0cm9rZT0icmdiYSg2MSwyMTQsMTQwLDAuMzUpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIyOCIgeT0iNzMiIGZpbGw9IiMzREQ2OEMiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgZm9udC13ZWlnaHQ9ImJvbGQiPkNBU0UgIzIwMjYtMDMxNCDCtyBBTEVSVCBDT05GSVJNRUQ8L3RleHQ+CgogIDwhLS0gZm9ybSBjYXJkIC0tPgogIDxyZWN0IHg9IjE4IiB5PSI4OCIgd2lkdGg9Ijg2NCIgaGVpZ2h0PSIzODAiIHJ4PSI4IiBmaWxsPSIjMUIyQTNCIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjMwIiB5PSIxMTIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgbGV0dGVyLXNwYWNpbmc9IjEiPklOQ0lERU5UIFJFUE9SVCAgwrcgIEFMTCBGSUVMRFMgTUFSS0VEICogQVJFIFJFUVVJUkVEPC90ZXh0PgogIDxsaW5lIHgxPSIyNCIgeTE9IjEyMCIgeDI9Ijg3NiIgeTI9IjEyMCIgc3Ryb2tlPSJyZ2JhKDAsMTgwLDIxNiwwLjEpIiBzdHJva2Utd2lkdGg9IjEiLz4KCiAgPCEtLSByb3cgMSAtLT4KICA8dGV4dCB4PSIzMCIgeT0iMTQyIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+TG9jYXRpb24gKjwvdGV4dD4KICA8cmVjdCB4PSIzMCIgeT0iMTQ4IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjI4IiByeD0iNCIgZmlsbD0iIzI0MzQ0OCIgc3Ryb2tlPSJyZ2JhKDAsMTgwLDIxNiwwLjMpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSI0MiIgeT0iMTY3IiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSI+RW5naW5lZXJpbmcgQmxkZyDigJQgRG9vciAzLUI8L3RleHQ+CiAgPHRleHQgeD0iMzEwIiB5PSIxNDIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5BbGVydCBUeXBlICo8L3RleHQ+CiAgPHJlY3QgeD0iMzEwIiB5PSIxNDgiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjMjQzNDQ4IiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMykiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjMyMiIgeT0iMTY3IiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSI+VW5hdXRob3JpemVkIEFjY2VzczwvdGV4dD4KICA8dGV4dCB4PSI1MzAiIHk9IjE0MiIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPlRpbWUgb2YgSW5jaWRlbnQgKjwvdGV4dD4KICA8cmVjdCB4PSI1MzAiIHk9IjE0OCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIyOCIgcng9IjQiIGZpbGw9IiMyNDM0NDgiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4zKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNTQyIiB5PSIxNjciIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIj4xNDozMjoxOTwvdGV4dD4KICA8dGV4dCB4PSI3MTAiIHk9IjE0MiIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPlJlcG9ydGluZyBPZmZpY2VyICo8L3RleHQ+CiAgPHJlY3QgeD0iNzEwIiB5PSIxNDgiIHdpZHRoPSIxNjIiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjMjQzNDQ4IiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMykiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjcyMiIgeT0iMTY3IiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSI+Si4gUmV5bm9sZHMgIzQ0MTI8L3RleHQ+CgogIDwhLS0gcm93IDI6IG9ic2VydmF0aW9ucyAtLT4KICA8dGV4dCB4PSIzMCIgeT0iMjAwIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+T2ZmaWNlciBPYnNlcnZhdGlvbnMgKjwvdGV4dD4KICA8cmVjdCB4PSIzMCIgeT0iMjA3IiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjgwIiByeD0iNCIgZmlsbD0iIzI0MzQ0OCIgc3Ryb2tlPSJyZ2JhKDAsMTgwLDIxNiwwLjM1KSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8dGV4dCB4PSI0MiIgeT0iMjI2IiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+UmV2aWV3ZWQgMzAtc2Vjb25kIGZvb3RhZ2UgY2xpcCBmcm9tIENBTS0wNC4gU3ViamVjdCBvYnNlcnZlZCB1c2luZyB3aGF0IGFwcGVhcmVkPC90ZXh0PgogIDx0ZXh0IHg9IjQyIiB5PSIyNDIiIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj50byBiZSBhbiB1bmF1dGhvcml6ZWQga2V5IGNhcmQgYXQgRW5naW5lZXJpbmcgQmxkZyBzaWRlIGRvb3IgYXQgMTQ6MzIuIERvb3Igb3BlbmVkLjwvdGV4dD4KICA8dGV4dCB4PSI0MiIgeT0iMjU4IiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+U3ViamVjdCBlbnRlcmVkIGJ1aWxkaW5nLiBBSSBjb25maWRlbmNlIDg3JS4gSWRlbnRpdHkgbm90IGNvbmZpcm1lZCB2aWEgRlIg4oCUIGZvb3RhZ2U8L3RleHQ+CiAgPHRleHQgeD0iNDIiIHk9IjI3NCIgZmlsbD0iI0U4RjRGOCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPnJlc29sdXRpb24gaW5zdWZmaWNpZW50IGZvciBjb25jbHVzaXZlIG1hdGNoLiBFc2NhbGF0aW5nIHRvIHN1cGVydmlzb3IuPC90ZXh0PgoKICA8IS0tIHJvdyAzOiBhY3Rpb25zIHRha2VuIC0tPgogIDx0ZXh0IHg9IjMwIiB5PSIzMDgiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5BY3Rpb25zIFRha2VuICo8L3RleHQ+CiAgPHJlY3QgeD0iMzAiIHk9IjMxNSIgd2lkdGg9IjU2MCIgaGVpZ2h0PSI1NCIgcng9IjQiIGZpbGw9IiMyNDM0NDgiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4zKSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHRleHQgeD0iNDIiIHk9IjMzNCIgZmlsbD0iI0U4RjRGOCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiPkNvbmZpcm1lZCBhbGVydC4gQXR0ZW1wdGVkIEZSIOKAlCBpbmNvbmNsdXNpdmUgKGltYWdlIHF1YWxpdHkpLiBOb3RpZmllZCBTdXBlcnZpc29yPC90ZXh0PgogIDx0ZXh0IHg9IjQyIiB5PSIzNTAiIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5DaGVuIHZpYSByYWRpbyBhdCAxNDozNi4gQnVpbGRpbmcgcGF0cm9sIGRpc3BhdGNoZWQgKFN1cGVydmlzb3IgZGVjaXNpb24pLjwvdGV4dD4KCiAgPCEtLSBhdHRhY2ggZXZpZGVuY2UgLS0+CiAgPHRleHQgeD0iNjE0IiB5PSIyMDAiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIj5BdHRhY2ggRXZpZGVuY2UgKjwvdGV4dD4KICA8cmVjdCB4PSI2MTQiIHk9IjIwNyIgd2lkdGg9IjI1OCIgaGVpZ2h0PSI4MCIgcng9IjQiIGZpbGw9InJnYmEoMCwxODAsMjE2LDAuMDYpIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMikiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNSwzIi8+CiAgPHRleHQgeD0iNzQzIiB5PSIyNDMiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+4oqVIEFUVEFDSCBGT09UQUdFPC90ZXh0PgogIDx0ZXh0IHg9Ijc0MyIgeT0iMjYwIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DQU0tMDRfMTQ6MzJfY2xpcC5tcDQ8L3RleHQ+CiAgPHJlY3QgeD0iNzAwIiB5PSIyNjYiIHdpZHRoPSI4NiIgaGVpZ2h0PSIxNiIgcng9IjMiIGZpbGw9IiMwMDdBOTYiIG9wYWNpdHk9IjAuNyIvPgogIDx0ZXh0IHg9Ijc0MyIgeT0iMjc4IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BVFRBQ0hFRCDinJM8L3RleHQ+CgogIDx0ZXh0IHg9IjYxNCIgeT0iMzEwIiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+UmVsYXRlZCBDYXNlIE51bWJlcnM8L3RleHQ+CiAgPHJlY3QgeD0iNjE0IiB5PSIzMTciIHdpZHRoPSIyNTgiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjMjQzNDQ4IiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMikiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjYyNiIgeT0iMzM2IiBmaWxsPSIjOTBCNEM1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+Tm9uZTwvdGV4dD4KCiAgPCEtLSBzdWJtaXQgLS0+CiAgPHJlY3QgeD0iMzAiIHk9IjM4MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIzOCIgcng9IjYiIGZpbGw9IiMwMDdBOTYiLz4KICA8dGV4dCB4PSIxMzAiIHk9IjQwNCIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TVUJNSVQgUkVQT1JUPC90ZXh0PgogIDxyZWN0IHg9IjI0NCIgeT0iMzgwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjM4IiByeD0iNiIgZmlsbD0icmdiYSgwLDE4MCwyMTYsMC4wOCkiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4yNSkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjMyNCIgeT0iNDA0IiBmaWxsPSIjMDBCNEQ4IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TQVZFIERSQUZUPC90ZXh0PgoKICA8IS0tIG5vdGUgLS0+CiAgPHJlY3QgeD0iMTgiIHk9IjQ4MCIgd2lkdGg9Ijg2NCIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9InJnYmEoMCwxODAsMjE2LDAuMDYpIiBzdHJva2U9InJnYmEoMCwxODAsMjE2LDAuMTUpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzMCIgeT0iNDk4IiBmaWxsPSIjMDBCNEQ4IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSJib2xkIj7ihLkgTk9URTwvdGV4dD4KICA8dGV4dCB4PSIzMCIgeT0iNTE0IiBmaWxsPSIjN0ZBMEI1IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCI+UmVwb3J0cyBjYW5ub3QgYmUgZGVsZXRlZCBvbmNlIHN1Ym1pdHRlZC4gVXNlIHRoZSBBbWVuZG1lbnQgZnVuY3Rpb24gZm9yIGNvcnJlY3Rpb25zLiBSZXF1aXJlZCBmaWVsZHMgc2hvd24gaW4gcmVkIGlmIG1pc3NpbmcuPC90ZXh0Pgo8L3N2Zz4=" alt="Incident Report Form" style="width:100%; border-radius:8px; border:1px solid rgba(0,180,216,0.25); display:block;" /></div>
+          </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="step" id="step-errors">
+          <div class="step-left">
+            <div class="step-num">07</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <h4>Handling System Errors &amp; Failures</h4>
+            <ol class="styled">
+              <li>Note the error code displayed (e.g., ERR-404, ERR-CAM-OFFLINE).</li>
+              <li>Wait 60 seconds for automatic recovery before doing anything else.</li>
+              <li>If unresolved: call DPS IT Help Desk at <strong>x3-9999</strong>.</li>
+              <li>If cameras go offline during an active incident, immediately switch to manual patrol protocols and notify your supervisor.</li>
+            </ol>
+            <div class="callout callout-warn">
+              <span class="icon">⚠</span>
+              <div>Camera feeds going dark during an active alert must be treated as a priority incident until the cause is confirmed. Do not assume it is a technical glitch.</div>
+            </div>
+<div class="screenshot" style="padding:0; background:transparent; border:none;"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgOTAwIDU2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjU2MCIgZmlsbD0iIzBEMUIyQSIvPgogIDxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNDYiIGZpbGw9IiMwQTE1MjAiLz4KICA8dGV4dCB4PSIxOCIgeT0iMjgiIGZpbGw9IiMwMEI0RDgiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSJib2xkIiBsZXR0ZXItc3BhY2luZz0iMS41Ij5EUFMgU1VSVkVJTExBTkNFIFBMQVRGT1JNICDCtyAgU1lTVEVNIFNUQVRVUzwvdGV4dD4KICA8IS0tIGVycm9yIGJhbm5lciAtLT4KICA8cmVjdCB4PSIwIiB5PSI0NiIgd2lkdGg9IjkwMCIgaGVpZ2h0PSIzNCIgZmlsbD0icmdiYSgyNDQsMTMyLDk1LDAuMTgpIiBzdHJva2UtdG9wPSJub25lIi8+CiAgPHRleHQgeD0iNDUwIiB5PSI2OCIgZmlsbD0iI0Y0ODQ1RiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPuKaoCAgU1lTVEVNIEVSUk9SIERFVEVDVEVEICDigJQgIEVSUi01MDM6IFNFUlZFUiBURU1QT1JBUklMWSBVTkFWQUlMQUJMRTwvdGV4dD4KCiAgPCEtLSBlcnJvciBjYXJkIGNlbnRlciAtLT4KICA8cmVjdCB4PSIyMDAiIHk9IjEwOCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSIyODAiIHJ4PSIxMCIgZmlsbD0iIzFCMkEzQiIgc3Ryb2tlPSJyZ2JhKDI0NCwxMzIsOTUsMC40KSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8IS0tIGVycm9yIGljb24gLS0+CiAgPGNpcmNsZSBjeD0iNDUwIiBjeT0iMTc1IiByPSI0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjQ4NDVGIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDx0ZXh0IHg9IjQ1MCIgeT0iMTY1IiBmaWxsPSIjRjQ4NDVGIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+ITwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjE4MyIgZmlsbD0iI0Y0ODQ1RiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FUlItNTAzPC90ZXh0PgoKICA8dGV4dCB4PSI0NTAiIHk9IjIzNSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNlcnZlciBUZW1wb3JhcmlseSBVbmF2YWlsYWJsZTwvdGV4dD4KICA8dGV4dCB4PSI0NTAiIHk9IjI1NSIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRoZSBwbGF0Zm9ybSBjYW5ub3QgY29ubmVjdCB0byB0aGUgc3VydmVpbGxhbmNlIHNlcnZlci48L3RleHQ+CiAgPHRleHQgeD0iNDUwIiB5PSIyNzIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BdXRvbWF0aWMgcmVjb3ZlcnkgaW4gcHJvZ3Jlc3MuIFBsZWFzZSB3YWl0IDYwIHNlY29uZHMuPC90ZXh0PgoKICA8IS0tIGNvdW50ZG93biAtLT4KICA8cmVjdCB4PSIzNjAiIHk9IjI4NCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSI0MiIgcng9IjYiIGZpbGw9InJnYmEoMjQ0LDEzMiw5NSwwLjEpIiBzdHJva2U9InJnYmEoMjQ0LDEzMiw5NSwwLjMpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSI0NTAiIHk9IjMwMCIgZmlsbD0iIzdGQTBCNSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BVVRPLVJFVFJZIElOPC90ZXh0PgogIDx0ZXh0IHg9IjQ1MCIgeT0iMzIwIiBmaWxsPSIjRjQ4NDVGIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iYm9sZCI+MDA6NDI8L3RleHQ+CgogIDxyZWN0IHg9IjMwNCIgeT0iMzQ1IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjMyIiByeD0iNSIgZmlsbD0icmdiYSgwLDE4MCwyMTYsMC4xKSIgc3Ryb2tlPSJyZ2JhKDAsMTgwLDIxNiwwLjMpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8dGV4dCB4PSIzODQiIHk9IjM2NiIgZmlsbD0iIzAwQjREOCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VFJZIEFHQUlOIE5PVzwvdGV4dD4KICA8cmVjdCB4PSI0NzgiIHk9IjM0NSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIzMiIgcng9IjUiIGZpbGw9InJnYmEoMjQ0LDEzMiw5NSwwLjA4KSIgc3Ryb2tlPSJyZ2JhKDI0NCwxMzIsOTUsMC4yNSkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9IjU1OCIgeT0iMzY2IiBmaWxsPSIjRjQ4NDVGIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DQUxMIHgzLTk5OTk8L3RleHQ+CgogIDwhLS0gc3RlcC1ieS1zdGVwIGluc3RydWN0aW9ucyAtLT4KICA8cmVjdCB4PSI3MCIgeT0iNDAyIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjEyMCIgcng9IjYiIGZpbGw9IiMxQjJBM0IiIHN0cm9rZT0icmdiYSgwLDE4MCwyMTYsMC4xNSkiIHN0cm9rZS13aWR0aD0iMSIvPgogIDx0ZXh0IHg9Ijg2IiB5PSI0MjIiIGZpbGw9IiM3RkEwQjUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iOSIgbGV0dGVyLXNwYWNpbmc9IjEiPldIQVQgVE8gRE8gUklHSFQgTk9XPC90ZXh0PgogIDxsaW5lIHgxPSI3NiIgeTE9IjQyOCIgeDI9IjgyNCIgeTI9IjQyOCIgc3Ryb2tlPSJyZ2JhKDAsMTgwLDIxNiwwLjEpIiBzdHJva2Utd2lkdGg9IjEiLz4KICA8IS0tIHN0ZXBzIGlubGluZSAtLT4KICA8Y2lyY2xlIGN4PSI5NiIgY3k9IjQ1MCIgcj0iMTAiIGZpbGw9IiMwMDdBOTYiLz48dGV4dCB4PSI5NiIgeT0iNDU0IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PgogIDx0ZXh0IHg9IjExNCIgeT0iNDU0IiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSI+Tm90ZSB0aGUgZXJyb3IgY29kZTogRVJSLTUwMzwvdGV4dD4KICA8Y2lyY2xlIGN4PSI5NiIgY3k9IjQ3NiIgcj0iMTAiIGZpbGw9IiMwMDdBOTYiLz48dGV4dCB4PSI5NiIgeT0iNDgwIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PgogIDx0ZXh0IHg9IjExNCIgeT0iNDgwIiBmaWxsPSIjRThGNEY4IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSI+V2FpdCA2MCBzZWNvbmRzIGZvciBhdXRvbWF0aWMgcmVjb3ZlcnkuIERvIG5vdCByZWZyZXNoIHJlcGVhdGVkbHkuPC90ZXh0PgogIDxjaXJjbGUgY3g9Ijk2IiBjeT0iNTAyIiByPSIxMCIgZmlsbD0iIzAwN0E5NiIvPjx0ZXh0IHg9Ijk2IiB5PSI1MDYiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+CiAgPHRleHQgeD0iMTE0IiB5PSI1MDYiIGZpbGw9IiNFOEY0RjgiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIj5JZiB1bnJlc29sdmVkOiBDYWxsIERQUyBJVCBIZWxwIERlc2sgIDx0c3BhbiBmaWxsPSIjRjQ4NDVGIiBmb250LXdlaWdodD0iYm9sZCI+eDMtOTk5OTwvdHNwYW4+ICBhbmQgc3dpdGNoIHRvIG1hbnVhbCBwYXRyb2wgcHJvdG9jb2xzLjwvdGV4dD4KPC9zdmc+" alt="System Error Screen — ERR-503" style="width:100%; border-radius:8px; border:1px solid rgba(0,180,216,0.25); display:block;" /></div>
+          </div>
+        </div>
+
+      </div><!-- end steps -->
+    </section>
+
+    <!-- ── SECTION 4: SUPPLEMENTAL ── -->
+    <section class="section" id="supplemental">
+      <p class="section-label">Section 04</p>
+      <h2>Supplemental Material</h2>
+
+      <h3 id="faq">Frequently Asked Questions</h3>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What do I do if alert footage is blurry or unclear?<span class="chevron">▼</span></button>
+        <div class="faq-a">Mark as <strong>Inconclusive</strong> and escalate to your supervisor. Never confirm an alert based on footage you cannot clearly see. Document what you observed in the comments field.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I run a facial recognition check on anyone I see on camera?<span class="chevron">▼</span></button>
+        <div class="faq-a">No. Facial recognition may only be run in connection with an active alert or a supervisor-authorized investigation. Unauthorized searches violate university policy. Every search is logged with your badge number.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">A facial recognition result shows a 78% match. Should I act?<span class="chevron">▼</span></button>
+        <div class="faq-a">No. Below 85% is inconclusive. Do not take action. Escalate to your supervisor and note the score in your incident log. Systems carry higher error rates for certain demographic groups — caution is especially important at lower confidence levels.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What does clicking "Confirm Match" actually do?<span class="chevron">▼</span></button>
+        <div class="faq-a">It permanently attaches the match to the case file, flags the individual's record for supervisor review, and logs your badge number as the confirming officer. It does <strong>not</strong> dispatch anyone or trigger automatic action — it is a documentation step only. This question was added in v2.0 based on user testing feedback.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">I accidentally closed an alert before reviewing footage. What now?<span class="chevron">▼</span></button>
+        <div class="faq-a">Go to the <strong>Incident Log</strong> panel on your dashboard. Closed alerts are retained for 72 hours. Find the alert, click <strong>Reopen</strong>, and complete your review. If it's not there, contact your supervisor immediately.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">My DUO device isn't working. How do I log in?<span class="chevron">▼</span></button>
+        <div class="faq-a">Call the DPS IT Help Desk at <strong>x3-9999</strong> before your shift. They can issue a temporary backup code. Do not log in without two-factor authentication. Do not share credentials.</div>
+      </div>
+
+      <!-- TROUBLESHOOTING -->
+      <h3 id="troubleshoot" style="margin-top:2.5rem">Troubleshooting</h3>
+
+      <table class="decision-table">
+        <thead>
+          <tr><th>Problem</th><th>Likely Cause</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Can't log in</td><td>Wrong password or locked account</td><td>Reset at accounts.syr.edu or call x3-9999</td></tr>
+          <tr><td>Camera shows black screen</td><td>Camera offline or network issue</td><td>Check System Status panel. If "Offline," notify IT.</td></tr>
+          <tr><td>Alert queue not loading</td><td>Cache / session timeout</td><td>Hard refresh (Ctrl+Shift+R). Log out and back in if persists.</td></tr>
+          <tr><td>Facial recognition — no results</td><td>Image too low-res or face obscured</td><td>Use a clearer frame. If no result, note in incident log and proceed without FR data.</td></tr>
+          <tr><td>FR tools grayed out in menu</td><td>Account does not have FR access</td><td>Contact your supervisor (not IT) to request FR-ENABLED access.</td></tr>
+          <tr><td>Report won't submit</td><td>Missing required fields</td><td>Fields in red are required. Complete all before submitting.</td></tr>
+          <tr><td>ERR-503</td><td>Server maintenance or overload</td><td>Wait 5 min. If unresolved, call x3-9999 and switch to manual protocols.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ETHICS -->
+      <h3 id="ethics" style="margin-top:2.5rem">Ethics &amp; Privacy Guidelines</h3>
+
+      <p>Using this system responsibly is a condition of your access — not optional.</p>
+
+      <ul class="styled">
+        <li><strong>No action without human confirmation.</strong> Every action must be based on your own judgment after reviewing footage.</li>
+        <li><strong>Facial recognition is a last resort.</strong> Use only when an active alert or supervisor authorization supports it. Speculative searches are prohibited.</li>
+        <li><strong>Bias awareness.</strong> Facial recognition performs less accurately on women and people of color (Buolamwini &amp; Gebru, 2018; NIST, 2019). Apply additional scrutiny at lower confidence scores, particularly for these groups.</li>
+        <li><strong>Data retention.</strong> Footage and alert data are retained for 30 days unless attached to an active investigation. You may not export footage to personal devices.</li>
+        <li><strong>Protected activities.</strong> Surveillance of political organizing, religious practice, or protest requires supervisor authorization. When in doubt, do not monitor.</li>
+        <li><strong>Report misuse.</strong> If you observe a colleague misusing this system, report it to your supervisor or the DPS Ethics Line at <strong>x3-0000</strong>.</li>
+      </ul>
+
+      <!-- AI USAGE -->
+      <div class="ai-appendix" id="ai-usage" style="margin-top:2.5rem">
+        <h3>AI Usage Appendix</h3>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0.4rem;">Per WRT 307 course requirements. Last updated: March 2026 (v2.0 revision).</p>
+
+        <h3 style="margin-top:1.5rem; color:var(--offwht); font-size:0.85rem;">Tools Used</h3>
+        <p style="font-size:0.9rem;">Claude (Anthropic) — accessed via Syracuse University's enterprise license for WRT 307.</p>
+
+        <h3 style="margin-top:1.25rem; color:var(--offwht); font-size:0.85rem;">How It Was Used</h3>
+        <p style="font-size:0.9rem; opacity:0.9;"><strong>Ideation &amp; Structuring (v1):</strong> Used Claude to help identify critical decision points in the officer workflow. Example prompt: <em>"Given that a DPS officer needs to respond to an AI-generated alert without overrelying on the AI output, what are the key decision points we should make explicit in a step-by-step instruction set?"</em> This shaped the alert decision table and the confirmation requirement used throughout the guide.</p>
+
+        <p style="font-size:0.9rem; opacity:0.9; margin-top:0.75rem;"><strong>Revision Support (v2):</strong> After usability testing revealed that users were confused about where to begin and what "Confirm Match" does, we used Claude to help restructure the opening workflow section and draft clearer language for the facial recognition step. Example prompt: <em>"A user said they confirmed a facial recognition match but had no idea what the system did with that action. How should we rewrite step 4 to make the consequence of clicking 'Confirm Match' explicit?"</em></p>
+
+        <p style="font-size:0.9rem; opacity:0.9; margin-top:0.75rem;"><strong>Grammar/Editing:</strong> Final grammar check of all step descriptions in both versions. Substantive content was written by our team.</p>
+
+        <h3 style="margin-top:1.25rem; color:var(--offwht); font-size:0.85rem;">Evaluation</h3>
+        <p style="font-size:0.9rem; opacity:0.9;">AI was most useful as a sounding board for structuring user-facing language around consequential actions (confirm, escalate, false positive). It was less useful for the ethics section, which required our own research into bias literature and university policy. All final decisions about step logic, ethics language, and design were made by our team.</p>
+      </div>
+    </section>
+
+    <!-- QUICK REF -->
+    <section class="section" id="quick-ref">
+      <p class="section-label">Quick Reference</p>
+      <h2>One-Page Reference Card</h2>
+
+      <div class="req-grid">
+        <div class="req-card">
+          <div class="req-label">Login URL</div>
+          <h4>security.syr.edu/dps</h4>
+          <p>DPS username + password + DUO. Department device only.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Help Desk</div>
+          <h4>x3-9999</h4>
+          <p>IT support, locked accounts, errors. Available 24/7.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Alert Rule</div>
+          <h4>Watch Before Acting</h4>
+          <p>Always watch footage before clicking Confirm. Never act on alert text alone.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">FR Threshold</div>
+          <h4>85% Minimum to Act</h4>
+          <p>Below 85% = inconclusive. Escalate to supervisor. Do not confirm.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">FR Access Locked?</div>
+          <h4>Contact Supervisor</h4>
+          <p>FR tools grayed out = no FR access. Contact supervisor, not IT.</p>
+        </div>
+        <div class="req-card">
+          <div class="req-label">Ethics Line</div>
+          <h4>x3-0000</h4>
+          <p>Report policy violations or misuse of the surveillance system.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT CHANGED -->
+    <section class="section" id="changes">
+      <p class="section-label">Version History</p>
+      <h2>What Changed: v1.0 → v2.0</h2>
+      <p>All changes below were made directly in response to findings from usability testing conducted in March 2026 with 3 participants.</p>
+
+      <div class="changes-box">
+        <h3>Changes Made in v2.0</h3>
+
+        <div class="change-item">
+          <span class="change-badge badge-added">Added</span>
+          <p><strong>Start Here section (entire new section)</strong> — All 3 test participants voiced confusion about where to begin. Added a prominent workflow overview at the top of the document showing the full 7-step process at a glance.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-added">Added</span>
+          <p><strong>Dashboard layout diagram (Step 2)</strong> — P01 and P02 could not orient themselves on the dashboard without a labeled visual. Added an interactive panel diagram showing the name, location, and function of all four panels.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-added">Added</span>
+          <p><strong>Alert decision flow diagram (Step 3)</strong> — Users paused and re-read the alert response section more than any other. Added a visual decision flow (Alert → Watch Footage → Confirm/Escalate/False Positive) to make the path explicit.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-clarified">Clarified</span>
+          <p><strong>"Confirm Match" consequence (Step 4)</strong> — P03 said: <em>"I confirmed the match, but I have no idea what the system did with that."</em> Added explicit callout explaining what Confirm Match logs, flags, and does not do.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-added">Added</span>
+          <p><strong>FAQ: "What does Confirm Match actually do?" </strong> — Added directly in response to P03's confusion. Now the most-prominent FAQ item.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-added">Added</span>
+          <p><strong>Troubleshooting row: "FR tools grayed out"</strong> — P01 asked what to do when the facial recognition tools were not accessible. Added row clarifying this is a supervisor (not IT) issue.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-revised">Revised</span>
+          <p><strong>Sidebar navigation</strong> — Added a prominent "Start Here" shortcut at the top of the sidebar navigation. All 3 participants started by scrolling rather than using navigation.</p>
+        </div>
+
+        <div class="change-item">
+          <span class="change-badge badge-revised">Revised</span>
+          <p><strong>Step tags</strong> — Added <span class="tag tag-green" style="font-size:0.65rem;">REVISED</span> labels to steps changed in v2 so readers can quickly see what has been updated.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>AI Campus Security Platform · User Guide v2.0 (Post-Test Revised)</span>
+      <span>Syracuse University DPS · WRT 307 · March 2026 · Krikorian, Smith, Macleod, Mack</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-60px 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
